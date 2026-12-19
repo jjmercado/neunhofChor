@@ -28,9 +28,8 @@ function showSlides(n) {
     slideIndex = slides.length;
   }
   for (i = 0; i < slides.length; i++) {
-    slides[i].style.display = "none";
+    slides[i].classList.toggle("active", i === slideIndex - 1);
   }
-  slides[slideIndex - 1].style.display = "flex";
 }
 
 function startAutoSlide() {
@@ -41,9 +40,12 @@ function startAutoSlide() {
   }, autoSlideInterval);
 }
 
+let resumeTimer;
+
 function pauseAutoSlide() {
   // Timer für automatisches Weitersliden anhalten
   clearInterval(autoSlideTimer);
+  clearTimeout(resumeTimer);
   // Nach der Pause den Timer neu starten
-  setTimeout(startAutoSlide, pauseDuration);
-}
+  resumeTimer = setTimeout(startAutoSlide, pauseDuration);
+}

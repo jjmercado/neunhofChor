@@ -9,6 +9,21 @@
     color: rgb(233, 191, 106);
 }
 
+/* Hintergrund-Noten: eigene, fest stehende Ebene statt background-attachment: fixed.
+   Füllt immer den ganzen Bildschirm (cover) und funktioniert auch auf iPhone/iPad. */
+body::before
+{
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: url(svg/background.svg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+}
+
 @media (min-width: 1300px)
 {
     body
@@ -21,10 +36,6 @@
         font-family: 'Raleway', sans-serif;
         background-color: white;
         color: black;
-        background-image: url(svg/background.svg);
-        background-repeat: no-repeat;
-        background-attachment: fixed;
-        background-size: contain;
     }
     
     a
@@ -83,11 +94,6 @@
         font-family: 'Raleway', sans-serif;
         background-color: white;
         color: black;
-        background-image: url(svg/background.svg);
-        background-repeat: no-repeat;
-        background-attachment: fixed;
-        background-size: contain;
-        background-position: center;
     }
 
     a
@@ -126,4 +132,4 @@
         border-radius: .5rem;
         font-size: 2rem;  
     }
-}
+}
